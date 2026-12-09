@@ -1,0 +1,20 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repository.
+# See DEPLOY.md ("Option B: Render") for what the free plan can and can't do.
+services:
+  - type: web
+    name: dry-run
+    runtime: docker
+    plan: free            # 0.1 CPU / 512 MB. Use 1c-2g (and base.en below) for a smooth demo.
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false       # Render asks for it when the Blueprint is created
+      - key: WHISPER_MODEL
+        value: tiny.en    # small enough for 512 MB; base.en needs about 1 GB
+      - key: TRANSCRIBE_WORKERS
+        value: "1"
+      - key: MAX_INTERVIEWS_GLOBAL_PER_DAY
+        value: "30"       # keeps a free Gemini key inside its daily quota

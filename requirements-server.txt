@@ -1,0 +1,8 @@
+# What the web server needs (no OpenCV/MediaPipe: the browser does the vision part)
+numpy
+faster-whisper>=1.1
+av
+google-genai>=1.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9

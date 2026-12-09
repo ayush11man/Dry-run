@@ -1,0 +1,8 @@
+web/node_modules
+web/dist
+web/public/mediapipe
+sessions
+models
+data/app.db
+.env
+**/__pycache__

@@ -1,0 +1,11 @@
+mediapipe>=0.10.30
+opencv-contrib-python
+numpy
+faster-whisper>=1.1
+av
+sounddevice
+google-genai>=1.0
+pyttsx3            # interviewer voice on Mac/Linux (Windows uses its built-in voice)
+fastapi>=0.110     # website server (3_run_web.py)
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
